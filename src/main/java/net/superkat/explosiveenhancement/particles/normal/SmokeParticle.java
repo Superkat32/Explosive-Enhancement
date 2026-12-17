@@ -8,7 +8,6 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.superkat.explosiveenhancement.particles.AbstractExplosiveParticle;
 import org.jetbrains.annotations.NotNull;
@@ -46,10 +45,10 @@ public class SmokeParticle extends AbstractExplosiveParticle {
         int normalBrightness = this.level.hasChunkAt(blockPos) ? LightCoordsUtil.getLightCoords(this.level, blockPos) : 0;
         if(this.emissive) {
             if(this.age <= this.lifetime * 0.12) {
-                return 15728880; // full emissive
+                return 15728880; // Full emissive
             } else if(this.age <= lifetime * 0.17) {
-                // fade out emissive based on age and max age
-                return Mth.clamp(normalBrightness + this.age + 30, normalBrightness, 15728880);
+                // Fade out emissive based on age and max age
+                return Math.clamp(normalBrightness + this.age + 30, normalBrightness, 15728880);
             }
         }
         return normalBrightness;

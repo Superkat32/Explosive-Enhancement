@@ -384,7 +384,7 @@ public class YaclIntegration {
                         val -> config.smallExplosionYOffset = val
                 )
                 .available(true)
-                .customController(doubleOption -> new <Number>DoubleSliderController(doubleOption, -1.0, 0, 0.1))
+                .customController(doubleOption -> new <Number>DoubleSliderController(doubleOption, -1.0, 0, 0.05))
                 .build();
         var attemptBetterSmallExplosions = Option.<Boolean>createBuilder()
                 .name(Component.translatable("explosiveenhancement.bettersmallexplosions.enabled"))
